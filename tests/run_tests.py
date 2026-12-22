@@ -17,8 +17,10 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXE = {"RKL": "poisson_rkl", "Multigrid": "poisson_mg"}
-VERSION = subprocess.run(["mpirun", "--version"], capture_output=True, text=True).stdout
-FLAGS = ["--oversubscribe", "--bind-to", "none"] if "Open MPI" in VERSION else []
+# options of Open MPI to run more processes than cores; other MPI versions reject them
+FLAGS = ["--oversubscribe", "--bind-to", "none"]
+if subprocess.run(["mpirun", *FLAGS, "-np", "1", "true"], capture_output=True).returncode:
+    FLAGS = []
 TMP = tempfile.mkdtemp()
 
 
