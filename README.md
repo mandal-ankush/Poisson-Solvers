@@ -1,5 +1,7 @@
 # Poisson solvers
 
+[![tests](https://github.com/mandal-ankush/Poisson-Solvers/actions/workflows/test.yml/badge.svg)](https://github.com/mandal-ankush/Poisson-Solvers/actions/workflows/test.yml)
+
 Two parallel solvers for the Poisson equation
 
     ∇²Φ = 4πρ
