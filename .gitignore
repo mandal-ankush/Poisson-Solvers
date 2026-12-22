@@ -1,0 +1,5 @@
+*.o
+*.dbl
+poisson_rkl
+poisson_mg
+__pycache__/
